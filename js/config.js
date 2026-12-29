@@ -1,18 +1,21 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCVURaHDAtvAwkyckgNEidpV2QouqVPEuc",
-  authDomain: "etc-basic.firebaseapp.com",
-  projectId: "etc-basic",
-  storageBucket: "etc-basic.firebasestorage.app",
-  messagingSenderId: "570513265064",
-  appId: "1:570513265064:web:11418947fb51a4e3864d9d"
-};
+// Paste your Supabase project credentials from:
+// Supabase Dashboard -> Project Settings -> API
+export const SUPABASE_URL = "https://hnbynqnflohretafiblg.supabase.co";
+export const SUPABASE_ANON_KEY = "sb_publishable_xOXzD2sWStzbwgOy22TO3w_mpErXtyq";
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const auth = getAuth(app);
+export const isConfigured =
+    SUPABASE_URL.startsWith("https://") &&
+    !SUPABASE_URL.includes("YOUR_PROJECT_REF") &&
+    Boolean(SUPABASE_ANON_KEY) &&
+    !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_");
 
-export { db, auth };
+export const supabase = isConfigured
+    ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+          auth: {
+              persistSession: true,
+              autoRefreshToken: true
+          }
+      })
+    : null;

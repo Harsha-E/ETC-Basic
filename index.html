@@ -3,45 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ETC | Tech Blueprint</title>
+    <title>ETC Live Drop — Session Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 </head>
 <body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <span class="brand-mark">ETC</span>
+                <div class="brand-text">
+                    <strong>Live Drop</strong>
+                    <span id="live-status" class="status-pill">
+                        <span class="dot"></span>
+                        <span class="label">Connecting…</span>
+                    </span>
+                </div>
+            </div>
 
-    <header class="glass-header">
-        <div class="logo">ETC <span class="gradient-text">Tech Blueprint</span></div>
-        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
-            <span class="material-icons">light_mode</span>
-        </button>
+            <div class="topbar-actions">
+                <button id="sound-toggle" class="icon-btn" title="Toggle new-drop chime" aria-label="Toggle notification sound">
+                    <span class="material-icons-round">notifications_off</span>
+                </button>
+                <button id="theme-toggle" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">
+                    <span class="material-icons-round">light_mode</span>
+                </button>
+            </div>
+        </div>
     </header>
 
-    <main>
-        <section id="announcements" class="scroll-reveal">
-            <h2>📢 Latest Announcements</h2>
-            <div id="announcement-list" class="grid-container">
-                <div class="card skeleton">Loading updates...</div>
+    <main class="container">
+        <section class="toolbar">
+            <div class="search-box">
+                <span class="material-icons-round">search</span>
+                <input id="search-input" type="search" placeholder="Search prompts, links, assets…" autocomplete="off">
             </div>
+
+            <nav class="filter-tabs" aria-label="Filter drops">
+                <button class="filter-btn active" data-filter="all">All <span class="count" id="count-all">0</span></button>
+                <button class="filter-btn" data-filter="prompt">Prompts <span class="count" id="count-prompt">0</span></button>
+                <button class="filter-btn" data-filter="link">Links <span class="count" id="count-link">0</span></button>
+                <button class="filter-btn" data-filter="asset">Assets <span class="count" id="count-asset">0</span></button>
+                <button class="filter-btn" data-filter="note">Notes <span class="count" id="count-note">0</span></button>
+            </nav>
         </section>
 
-        <section id="prompts" class="scroll-reveal">
-            <h2>💡 Prompts</h2>
-            <div class="filters">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="Hackathon Queries">Hackathon</button>
-                <button class="filter-btn" data-filter="WebDev and Integration">WebDev</button>
-                <button class="filter-btn" data-filter="ML Integration">ML</button>
+        <section id="pinned-section" class="feed-section hidden">
+            <div class="section-label">
+                <span class="material-icons-round">push_pin</span>
+                <span>Pinned</span>
             </div>
-            <div id="prompt-list" class="grid-container">
+            <div id="pinned-list" class="drop-grid"></div>
+        </section>
+
+        <section id="feed-section" class="feed-section">
+            <div class="section-label" id="feed-heading">
+                <span class="material-icons-round">bolt</span>
+                <span>Live Feed</span>
+            </div>
+            <div id="drop-list" class="drop-grid">
+                <div class="empty-state">
+                    <span class="material-icons-round spin">sync</span>
+                    <p>Listening for mentor drops…</p>
                 </div>
+            </div>
         </section>
     </main>
 
-    <footer>
-        <p>&copy; 2024 ETC Club. All rights reserved.</p>
-        <a href="admin.html" class="admin-link">Admin Portal</a>
+    <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+        <button id="lightbox-close" class="icon-btn lightbox-close" aria-label="Close preview">
+            <span class="material-icons-round">close</span>
+        </button>
+        <img id="lightbox-img" src="" alt="">
+        <a id="lightbox-download" class="btn btn-primary" download>
+            <span class="material-icons-round">download</span>
+            Download
+        </a>
+    </div>
+
+    <footer class="footer">
+        <span>New items appear automatically during the session.</span>
+        <a href="admin.html" class="mentor-link">Mentor Console →</a>
     </footer>
 
+    <div id="toast-container"></div>
     <script type="module" src="js/app.js"></script>
 </body>
 </html>
