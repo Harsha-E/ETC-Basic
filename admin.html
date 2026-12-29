@@ -49,6 +49,10 @@
                     </div>
                 </div>
                 <div class="topbar-actions">
+                    <button id="show-qr-btn" class="btn btn-ghost btn-sm" title="Show QR code for attendees">
+                        <span class="material-icons-round">qr_code_2</span>
+                        <span class="hide-sm">QR Code</span>
+                    </button>
                     <button id="copy-visitor-link" class="btn btn-ghost btn-sm" title="Copy visitor URL">
                         <span class="material-icons-round">share</span>
                         <span class="hide-sm">Copy Feed Link</span>
@@ -175,6 +179,25 @@
                 </div>
             </section>
         </main>
+    </div>
+
+    <div id="qr-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Share QR Code">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>Join Session Feed</h3>
+                <button id="qr-close-btn" class="icon-btn-sm" aria-label="Close QR code">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <div class="qr-box">
+                <img id="qr-img" src="" alt="Visitor Feed QR Code">
+            </div>
+            <div id="qr-url-text" class="qr-url"></div>
+            <button id="qr-copy-btn" class="btn btn-primary btn-block">
+                <span class="material-icons-round">content_copy</span>
+                Copy Feed Link
+            </button>
+        </div>
     </div>
 
     <div id="toast-container"></div>

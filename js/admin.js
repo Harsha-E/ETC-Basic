@@ -27,6 +27,12 @@ const loginForm = document.getElementById('login-form');
 const loginError = document.getElementById('login-error');
 const logoutBtn = document.getElementById('logout-btn');
 const copyVisitorLinkBtn = document.getElementById('copy-visitor-link');
+const showQrBtn = document.getElementById('show-qr-btn');
+const qrModal = document.getElementById('qr-modal');
+const qrImg = document.getElementById('qr-img');
+const qrUrlText = document.getElementById('qr-url-text');
+const qrCloseBtn = document.getElementById('qr-close-btn');
+const qrCopyBtn = document.getElementById('qr-copy-btn');
 
 const composerTitle = document.getElementById('composer-title');
 const cancelEditBtn = document.getElementById('cancel-edit-btn');
@@ -105,9 +111,30 @@ logoutBtn.addEventListener('click', async () => {
     if (supabase) await supabase.auth.signOut();
 });
 
+function getVisitorFeedUrl() {
+    return new URL('index.html', window.location.href).href;
+}
+
 copyVisitorLinkBtn.addEventListener('click', () => {
-    const url = new URL('index.html', window.location.href).href;
-    copyText(url, 'Visitor feed link copied!');
+    copyText(getVisitorFeedUrl(), 'Visitor feed link copied!');
+});
+
+showQrBtn.addEventListener('click', () => {
+    const url = getVisitorFeedUrl();
+    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=${encodeURIComponent(url)}`;
+    qrUrlText.textContent = url;
+    qrModal.classList.remove('hidden');
+});
+
+qrCloseBtn.addEventListener('click', () => qrModal.classList.add('hidden'));
+qrModal.addEventListener('click', (e) => {
+    if (e.target === qrModal) qrModal.classList.add('hidden');
+});
+qrCopyBtn.addEventListener('click', () => {
+    copyText(getVisitorFeedUrl(), 'Visitor feed link copied!');
+});
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') qrModal.classList.add('hidden');
 });
 
 // --- Composer Type UI ---
